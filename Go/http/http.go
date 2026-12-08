@@ -1,11 +1,11 @@
 ---------------------------
 http
 ---------------------------
-	# WebÑ§Ï°
+	# Webå­¦ä¹ 
 		https://gowebexamples.com/
 
 ---------------------------
-http Ä£¿éµÄÒ»Ğ©·½·¨
+http æ¨¡å—çš„ä¸€äº›æ–¹æ³•
 ---------------------------
 	func CanonicalHeaderKey(s string) string
 	func DetectContentType(data []byte) string
@@ -13,12 +13,12 @@ http Ä£¿éµÄÒ»Ğ©·½·¨
 
 	func Handle(pattern string, handler Handler)
 	func HandleFunc(pattern string, handler func(ResponseWriter, *Request))
-		* ¸ù¾İÂ·¾¶£¬ÉèÖÃHTTP´¦ÀíÆ÷£¬×¢²áµ½Ä¬ÈÏµÄServeMux (DefaultServeMux)
+		* æ ¹æ®è·¯å¾„ï¼Œè®¾ç½®HTTPå¤„ç†å™¨ï¼Œæ³¨å†Œåˆ°é»˜è®¤çš„ServeMux (DefaultServeMux)
 
 	func ListenAndServe(addr string, handler Handler) error
 	func ListenAndServeTLS(addr, certFile, keyFile string, handler Handler) error
-		* Æô¶¯Ò»¸öHTTP·şÎñ
-		* Èç¹ûhandlerÎªnil£¬ÔÚÕâÖÖÇé¿öÏÂ£¬Ê¹ÓÃDefaultServeMux
+		* å¯åŠ¨ä¸€ä¸ªHTTPæœåŠ¡
+		* å¦‚æœhandlerä¸ºnilï¼Œåœ¨è¿™ç§æƒ…å†µä¸‹ï¼Œä½¿ç”¨DefaultServeMux
 
 	func MaxBytesReader(w ResponseWriter, r io.ReadCloser, n int64) io.ReadCloser
 	func NotFound(w ResponseWriter, r *Request)
@@ -35,7 +35,7 @@ http Ä£¿éµÄÒ»Ğ©·½·¨
 	func StatusText(code int) string
 
 ---------------------------
-http GET ÇëÇó
+http GET è¯·æ±‚
 ---------------------------
 import (
 	"fmt"
@@ -49,33 +49,33 @@ func main(){
 	// url
 	target, err := url.Parse("http://localhost")
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "URLÒì³££º%s\n", err.Error())
+		fmt.Fprintf(os.Stderr, "URLå¼‚å¸¸ï¼š%s\n", err.Error())
 		os.Exit(1)
 	}
 
-	// »ñÈ¡²¢ÇÒĞŞ¸Ä/Ìí¼Ó/É¾³ıÇëÇó²ÎÊı
+	// è·å–å¹¶ä¸”ä¿®æ”¹/æ·»åŠ /åˆ é™¤è¯·æ±‚å‚æ•°
 	query := target.Query()
 	query.Add("name", "test")
 	target.RawQuery = query.Encode()
 
-	// ´´½¨http¿Í»§¶Ë
+	// åˆ›å»ºhttpå®¢æˆ·ç«¯
 	client := http.Client{}
 
-	// ´´½¨httpÇëÇó
+	// åˆ›å»ºhttpè¯·æ±‚
 	req, err := http.NewRequest(http.MethodGet, target.String(), nil)
 
-	// Í¨¹ı¿Í»§¶Ë£¬Ö´ĞĞhttpÇëÇó
+	// é€šè¿‡å®¢æˆ·ç«¯ï¼Œæ‰§è¡Œhttpè¯·æ±‚
 	resp, err := client.Do(req)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "ÇëÇóÒì³££º%s\n", err.Error())
+		fmt.Fprintf(os.Stderr, "è¯·æ±‚å¼‚å¸¸ï¼š%s\n", err.Error())
 		os.Exit(1)
 	}
 	defer resp.Body.Close()
 
-	// »ñÈ¡ÏìÓ¦Ìå
+	// è·å–å“åº”ä½“
 	body, err := ioutil.ReadAll(resp.Body)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "ÏìÓ¦¶ÁÈ¡£º%s\n", err.Error())
+		fmt.Fprintf(os.Stderr, "å“åº”è¯»å–ï¼š%s\n", err.Error())
 		os.Exit(1)
 	}
 	fmt.Println(string(body))
@@ -83,18 +83,18 @@ func main(){
 
 
 ---------------------------
-http POST ÇëÇó
+http POST è¯·æ±‚
 ---------------------------
 
 
 ---------------------------
-http Multipart ÇëÇó
+http Multipart è¯·æ±‚
 ---------------------------
-	// ¹ÜµÀÁ÷
+	// ç®¡é“æµ
 	r, w := io.Pipe()
 	defer r.Close()
 
-	// ´´½¨ multipart£¬Ö¸¶¨writer
+	// åˆ›å»º multipartï¼ŒæŒ‡å®šwriter
 	formWriter := multipart.NewWriter(w)
 
 	go func() {
@@ -103,54 +103,54 @@ http Multipart ÇëÇó
 
 		var writer io.Writer
 
-		// ¿ìËÙ¹¹½¨ÆÕÍ¨±íµ¥Ïî£¬key/value¶¼ÊÇ×Ö·û´®
-		formWriter.WriteField("lang", "PHPÊÇÓîÖæ×îºÃµÄÓïÑÔ")
+		// å¿«é€Ÿæ„å»ºæ™®é€šè¡¨å•é¡¹ï¼Œkey/valueéƒ½æ˜¯å­—ç¬¦ä¸²
+		formWriter.WriteField("lang", "PHPæ˜¯å®‡å®™æœ€å¥½çš„è¯­è¨€")
 
-		// ¹¹½¨ÆÕÍ¨µÄ±íµ¥Ïî£¬Í¨¹ıWriterĞ´ÈëÊı¾İ
+		// æ„å»ºæ™®é€šçš„è¡¨å•é¡¹ï¼Œé€šè¿‡Writerå†™å…¥æ•°æ®
 		writer, _ = formWriter.CreateFormField("lang")
-		writer.Write([]byte("JavaÊÇÊÀ½çÉÏ×îºÃµÄÓïÑÔ"))
+		writer.Write([]byte("Javaæ˜¯ä¸–ç•Œä¸Šæœ€å¥½çš„è¯­è¨€"))
 
-		// ¹¹½¨ÎÄ¼ş±íµ¥Ïî£¬Ö¸¶¨±íµ¥Ãû³Æ£¬ÒÔ¼°ÎÄ¼şÃû³Æ£¬Í¨¹ıWriterĞ´ÈëÊı¾İ£¬Ä¬ÈÏµÄContentType ÊÇ application/octet-stream
+		// æ„å»ºæ–‡ä»¶è¡¨å•é¡¹ï¼ŒæŒ‡å®šè¡¨å•åç§°ï¼Œä»¥åŠæ–‡ä»¶åç§°ï¼Œé€šè¿‡Writerå†™å…¥æ•°æ®ï¼Œé»˜è®¤çš„ContentType æ˜¯ application/octet-stream
 		writer, _ = formWriter.CreateFormFile("file", "app.json")
 		jsonVal, _ := json.Marshal(map[string] string {"name": "KevinBlandy"})
 		writer.Write(jsonVal)
 
-		// ×Ô¶¨Òåpart±íµ¥Ïî£¬¿ÉÒÔÌí¼Ó×Ô¶¨ÒåµÄheader
+		// è‡ªå®šä¹‰partè¡¨å•é¡¹ï¼Œå¯ä»¥æ·»åŠ è‡ªå®šä¹‰çš„header
 		header := textproto.MIMEHeader{}
-		header.Set("Content-Disposition", `form-data; name="file"; filename="app1.json"`)		// ×Ô¶¨±íµ¥×Ö¶ÎÃû³Æ£¬ÎÄ¼şÃû³Æ£¬ÕâÊÇ±ØĞëµÄ
-		header.Set("Content-Type", `application/octet-stream`)									// Ö¸¶¨ContentType£¬ÕâÊÇ±ØĞëµÄ
+		header.Set("Content-Disposition", `form-data; name="file"; filename="app1.json"`)		// è‡ªå®šè¡¨å•å­—æ®µåç§°ï¼Œæ–‡ä»¶åç§°ï¼Œè¿™æ˜¯å¿…é¡»çš„
+		header.Set("Content-Type", `application/octet-stream`)									// æŒ‡å®šContentTypeï¼Œè¿™æ˜¯å¿…é¡»çš„
 		writer, _ = formWriter.CreatePart(header)
 		writer.Write([]byte("foo"))
 
-		// Íê³ÉĞ´Èë£¬ĞèÒªµ÷ÓÃclose·½·¨
+		// å®Œæˆå†™å…¥ï¼Œéœ€è¦è°ƒç”¨closeæ–¹æ³•
 		formWriter.Close()
 	}()
 
-	// ´´½¨http¿Í»§¶Ë
+	// åˆ›å»ºhttpå®¢æˆ·ç«¯
 	client := http.Client{}
-	// ´´½¨requestÇëÇó£¬Ö¸¶¨body reader
+	// åˆ›å»ºrequestè¯·æ±‚ï¼ŒæŒ‡å®šbody reader
 	req, _ := http.NewRequest(http.MethodPost, "http://127.0.0.1/upload", r)
-	req.Header.Set("Content-Type", formWriter.FormDataContentType()) // ĞèÒªÕıÈ·µÄÉèÖÃContentType
+	req.Header.Set("Content-Type", formWriter.FormDataContentType()) // éœ€è¦æ­£ç¡®çš„è®¾ç½®ContentType
 
-	// Ö´ĞĞÇëÇó»ñÈ¡ÏìÓ¦
+	// æ‰§è¡Œè¯·æ±‚è·å–å“åº”
 	resp, _ := client.Do(req)
 	defer resp.Body.Close()
 
-	// »ñÈ¡ÏìÓ¦
+	// è·å–å“åº”
 	data, _ := ioutil.ReadAll(resp.Body)
 	fmt.Println(string(data))
 
-	* Èç¹ûÇëÇóÌå²»ÊÇºÜ´óµÄ»°£¬¿ÉÒÔ¿¼ÂÇÊ¹ÓÃ bytes.Buffer ×÷Îªµ×²ãµÄreader/writer
+	* å¦‚æœè¯·æ±‚ä½“ä¸æ˜¯å¾ˆå¤§çš„è¯ï¼Œå¯ä»¥è€ƒè™‘ä½¿ç”¨ bytes.Buffer ä½œä¸ºåº•å±‚çš„reader/writer
 
 
 ---------------------------
-http ×Ô¼º½âÎö Multipart 
+http è‡ªå·±è§£æ Multipart 
 ---------------------------
-	reader := multipart.NewReader(in, "bu")	// in £¬¾ÍÊÇÇëÇóÌå£¬bu ¾ÍÊÇ·Ö¸ôÊı¾İ
+	reader := multipart.NewReader(in, "bu")	// in ï¼Œå°±æ˜¯è¯·æ±‚ä½“ï¼Œbu å°±æ˜¯åˆ†éš”æ•°æ®
 	for part, err := reader.NextPart(); err != io.EOF {
-		headers := part.Header		// ÇëÇóÍ·
-		count, err := part.Read(make([]byte, 1024)) 	// ¶ÁÈ¡Êı¾İ
-		fileName := part.FileName()	// ÎÄ¼şÃû×Ö
-		formName := part.FormName()	// ±íµ¥Ãû³Æ
-		err := part.Close()		// ¹Ø±Õ×ÊÔ´
+		headers := part.Header		// è¯·æ±‚å¤´
+		count, err := part.Read(make([]byte, 1024)) 	// è¯»å–æ•°æ®
+		fileName := part.FileName()	// æ–‡ä»¶åå­—
+		formName := part.FormName()	// è¡¨å•åç§°
+		err := part.Close()		// å…³é—­èµ„æº
 	}
